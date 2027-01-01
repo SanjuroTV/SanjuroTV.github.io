@@ -1,0 +1,6 @@
+title: Sanjuro
+tagline: Media player for LAN
+description: A self-hosted library for your movies and series. It plays in the browser, on every screen at home.
+url: https://sanjurotv.github.io
+lang: en
+exclude: [AGENTS.md, README.md, LICENSE, docs, bin]

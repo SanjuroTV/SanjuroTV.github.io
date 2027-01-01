@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- if page.title %}
+<title>{{ page.title }} · {{ site.title }}</title>
+{%- else %}
+<title>{{ site.title }}: {{ site.tagline }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="canonical" href="{{ site.url }}/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ site.title }}: {{ site.tagline }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:url" content="{{ site.url }}/">
+<meta property="og:image" content="{{ site.url }}/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A swordsman seen from behind in front of a huge setting sun, and the name Sanjuro">
+<meta name="twitter:card" content="summary_large_image">
+{%- endif %}
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/touch-icon.png">
+<link rel="preload" href="/assets/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<nav class="nav edge" aria-label="Main">
+<a class="name" href="/"><img src="/assets/img/mark.svg" alt="" width="26" height="26">SANJURO</a>
+<div class="nav-links"><a href="/#features">Features</a><a href="/#install">Install</a><a href="{{ site.data.links.github }}">GitHub</a></div>
+</nav>
+<main id="main">
+{{ content }}
+</main>
+<footer class="foot edge">
+<span>Free and open source, under the Apache License 2.0</span>
+<span class="foot-links"><a href="{{ site.data.links.github }}">GitHub</a><a href="{{ site.data.links.releases }}">Releases</a><a href="{{ site.data.links.plugins }}">Plugins</a></span>
+</footer>
+</body>
+</html>
