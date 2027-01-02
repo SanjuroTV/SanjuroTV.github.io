@@ -79,9 +79,17 @@ a:hover { opacity: .85; }
 .command code { flex: 1 1 240px; min-width: 0; min-height: 44px; display: flex; align-items: center; overflow-wrap: anywhere; font: 500 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .command button { min-width: 104px; min-height: 44px; padding: 0 18px; border: 0; background: var(--red); color: var(--paper); font: 700 15px Figtree, sans-serif; cursor: pointer; }
 .command [role=status]:not(.unseen) { flex: 1 0 100%; padding-bottom: 6px; font-size: 15px; }
+.command .done:not(.unseen) { flex: 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #ffd9a0; color: var(--ink); font-weight: 700; }
+.command .done::before { content: "✓ " / ""; }
 .command ::selection { background: var(--paper); color: var(--ink); }
-.toast { position: fixed; z-index: 10; left: 50%; bottom: 24px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); padding: 12px 24px; background: var(--red); color: var(--paper); box-shadow: 0 8px 30px rgb(0 0 0 / .35); font-weight: 700; font-size: 16px; text-align: center; }
-.toast:empty { opacity: 0; pointer-events: none; }
+@media (min-width: 640px) {
+  .command button { order: 2; margin-left: auto; }
+  .command [role=status] { order: 3; }
+  .command .done:not(.unseen) { order: 1; }
+}
+@media (min-width: 1320px) {
+  .command:has(.done:not(.unseen)) code { flex: 0 1 auto; }
+}
 .pi { align-items: start; row-gap: 10px; margin-top: clamp(12px, 2vw, 28px); padding-top: clamp(24px, 3vw, 40px); border-top: 2px solid; }
 .pi h3 { font-size: clamp(22px, 2.4vw, 34px); line-height: 1.2; }
 .pi p { max-width: 52ch; }
