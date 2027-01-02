@@ -40,8 +40,9 @@ if (button && command) {
   const sayBlocked = () => {
     const blocked = document.createElement("strong");
     blocked.textContent = "Your browser, or an extension, blocked the copy.";
+    button.textContent = "Blocked";
     clearTimeout(timer);
-    button.textContent = "Copy";
+    timer = setTimeout(() => { button.textContent = "Copy"; }, 2500);
     said.classList.add("unseen");
     void said.offsetWidth; // Without this, a second click wouldn't fade the line in again.
     said.classList.remove("unseen");
