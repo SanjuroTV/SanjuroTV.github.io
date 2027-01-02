@@ -44,8 +44,11 @@ if (button && command) {
     button.textContent = copied ? "Copied" : "Copy";
     said.classList.remove("done");
     said.classList.toggle("unseen", copied);
-    said.textContent = copied ? "Copied the command" : `Your browser, or an extension, blocked the copy. ${byHand}`;
+    said.textContent = copied ? "Copied the command" : "";
     if (!copied) {
+      const blocked = document.createElement("strong");
+      blocked.textContent = "Your browser, or an extension, blocked the copy.";
+      said.append(blocked, ` ${byHand}`);
       document.addEventListener("copy", copiedByHand);
       return;
     }

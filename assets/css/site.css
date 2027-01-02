@@ -81,6 +81,7 @@ a:hover { opacity: .85; }
 .command [role=status]:not(.unseen) { flex: 1 0 100%; padding-bottom: 6px; font-size: 15px; }
 .command .done:not(.unseen) { flex: 0 0 auto; padding: 8px 16px; border-radius: 10px; background: #ffd9a0; color: var(--ink); font-weight: 700; }
 .command .done::before { content: "✓ " / ""; }
+.command [role=status] strong { display: block; color: #ffd9a0; font-size: 18px; }
 .command ::selection { background: var(--paper); color: var(--ink); }
 @media (min-width: 640px) {
   .command button { order: 2; margin-left: auto; }
