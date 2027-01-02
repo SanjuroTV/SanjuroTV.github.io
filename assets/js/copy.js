@@ -27,7 +27,7 @@ if (button && command) {
 
   const sayCopied = () => {
     getSelection().removeAllRanges();
-    button.textContent = "Copied";
+    button.textContent = "Copied!";
     said.classList.add("unseen");
     said.textContent = "Copied the command";
     clearTimeout(timer);
