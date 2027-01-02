@@ -19,6 +19,6 @@
 - name: Updates
   what: Installed from the browser, and undone if they fail
 - name: Plugins
-  what: Lookups, Ratings, Captions, Skips, Previews, <span class="whole">Touch-ups</span>
+  what: Lookups, Ratings &amp; recommendations, Captions, Intros &amp; credits, Seek previews, <span class="whole">Touch-ups</span>
 - name: API
   what: JSON, for apps of your own
