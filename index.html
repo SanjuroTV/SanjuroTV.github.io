@@ -57,11 +57,11 @@ layout: default
 <section id="install" class="install paper edge">
 <h2>Install with Docker</h2>
 <p>You need Linux or a Mac, and <a href="{{ links.docker }}">Docker</a>. Paste this in a terminal. It asks where your videos are, and starts once you say yes.</p>
-<div class="command"><code id="command">{{ links.install | escape }}</code><button type="button" id="copy" hidden>Copy</button><span id="copied" class="unseen" role="status"></span></div>
+<div class="command"><code id="command">{{ links.install | escape }}</code><button type="button" id="select" hidden>Select</button><span id="selected" class="unseen" role="status"></span></div>
 <div><a class="button dark" href="{{ links.github }}">Get Sanjuro on GitHub</a></div>
 <div class="pi columns">
 <h3>Coming soon: Raspberry Pi</h3>
 <p>Write Sanjuro to a card, connect a drive with your videos, and finish in a browser. It isn’t ready to download yet: <a href="{{ links.pi }}">follow it on GitHub</a>.</p>
 </div>
 </section>
-<script src="/assets/js/copy.js" defer></script>
+<script src="/assets/js/select.js" defer></script>
