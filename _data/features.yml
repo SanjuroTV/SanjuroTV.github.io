@@ -1,0 +1,24 @@
+- name: Home
+  what: Continue watching, My List and rows you arrange
+- name: Movies and series
+  what: Browse by genre, director, cast or fields of your own
+- name: Search
+  what: Everything in the library
+- name: Playlists
+  what: Yours to fill, and to put in order
+- name: Profiles
+  what: Up to five on an account, each with a history, a list and playlists
+- name: Subtitles
+  what: From your files, or written by the Captions plugin
+- name: Chapters
+  what: Found in your files
+- name: Accounts
+  what: Roles, permissions, and sign-up open or closed
+- name: Backup and restore
+  what: Everything but the videos, in one file
+- name: Updates
+  what: Installed from the browser, and undone if they fail
+- name: Plugins
+  what: Lookups, Ratings &amp; recommendations, Captions, Intros &amp; credits, Seek previews, <span class="whole">Touch-ups</span>
+- name: API
+  what: JSON, for apps of your own

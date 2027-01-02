@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Checks a built site: everything a page points to on the site is there, pictures say what they show and how big they are, and
+nothing is loaded from another site."""
+
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+HOME = "https://sanjurotv.github.io/"
+LOADS = {("img", "src"), ("script", "src"), ("link", "href")}
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.ids, self.targets, self.problems = [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("id"):
+            self.ids.append(a["id"])
+        if tag == "img":
+            self.problems += [f"a picture without {n}: {a.get('src')}" for n in ("alt", "width", "height") if n not in a]
+        if tag == "meta" and a.get("content", "").startswith(HOME):
+            self.targets.append(a["content"])
+        for name in ("src", "href"):
+            if name in a:
+                self.targets.append(a[name])
+                if (tag, name) in LOADS and a.get("rel") != "canonical" and re.match(r"(https?:)?//", a[name]):
+                    self.problems.append(f"loaded from another site: {a[name]}")
+        self.targets += [part.split()[0] for part in a.get("srcset", "").split(",") if part.strip()]
+
+
+def check(root):
+    pages, problems = {}, []
+    for path in sorted(root.rglob("*.html")):
+        page = pages[path] = Page()
+        page.feed(path.read_text(encoding="utf-8"))
+        problems += [f"{path.name}: {p}" for p in page.problems]
+        problems += [f"{path.name}: the id {i} is there twice" for i in {i for i in page.ids if page.ids.count(i) > 1}]
+    for name in ("index.html", "404.html"):
+        if root / name not in pages:
+            problems.append(f"{name} is missing")
+    for path, page in pages.items():
+        for target in page.targets:
+            target = "/" + target.removeprefix(HOME) if target.startswith(HOME) else target
+            if re.match(r"[a-z]+:|//", target):
+                continue
+            where, _, part = target.partition("#")
+            file = path if not where else root / where.lstrip("/")
+            file = file / "index.html" if file.is_dir() else file
+            if not file.is_file():
+                problems.append(f"{path.name}: nothing at {target}")
+            elif part and file in pages and part not in pages[file].ids:
+                problems.append(f"{path.name}: no part called {part} for {target}")
+    for css in root.rglob("*.css"):
+        for target in re.findall(r"url\(\"?([^)\"]+)", css.read_text(encoding="utf-8")):
+            if not (root / target.lstrip("/")).is_file():
+                problems.append(f"{css.name}: nothing at {target}")
+    for private in ("README.md", "README.html", "AGENTS.md", "AGENTS.html", "docs", "bin"):
+        if (root / private).exists():
+            problems.append(f"{private} is on the site")
+    return problems
+
+
+if __name__ == "__main__":
+    found = check(Path(sys.argv[1]))
+    print("\n".join(found) or "Nothing wrong with the site.")
+    sys.exit(bool(found))

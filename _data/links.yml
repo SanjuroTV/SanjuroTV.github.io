@@ -1,0 +1,6 @@
+github: https://github.com/SanjuroTV/Sanjuro
+releases: https://github.com/SanjuroTV/Sanjuro/releases
+plugins: https://github.com/SanjuroTV/plugin-directory
+pi: https://github.com/SanjuroTV/Pijuro
+docker: https://docs.docker.com/get-started/get-docker/
+install: /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/SanjuroTV/launcher/master/install.sh)"

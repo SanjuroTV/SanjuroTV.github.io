@@ -1,0 +1,67 @@
+---
+layout: default
+---
+{%- assign links = site.data.links -%}
+<header class="hero">
+<div class="hero-picture">{% include picture.html name="sunset" widths="960 1600 2432" ratio="2432 1026" sizes="max(100vw, 712px)" alt="A swordsman seen from behind, standing in tall grass before a huge setting sun" eager=true %}</div>
+<div class="hero-words edge">
+<div class="title" aria-hidden="true">SANJURO</div>
+<div class="columns">
+<h1><span class="unseen">Sanjuro: </span>Media player for LAN</h1>
+<div class="hero-side">
+<p>Give Sanjuro a folder of videos. It gives you a library that plays in the browser, on every screen at home.</p>
+<div class="buttons"><a class="button light" href="{{ links.github }}">Get Sanjuro on GitHub</a><a class="button outline" href="#install">Install</a></div>
+</div>
+</div>
+</div>
+</header>
+
+<section id="features" class="reel paper edge">
+<div class="columns">
+<h2>All your movies and series</h2>
+<p>Put your videos in a folder and they turn up here, with series sorted into seasons and episodes. The Lookups plugin adds posters and details, and there’s something new featured every day.</p>
+</div>
+{% include picture.html class="screen" name="movies" widths="900 1600 2560" ratio="2560 1600" sizes="(min-width: 1422px) 1280px, 90vw" alt="The Movies page, with 2001: A Space Odyssey featured and a row of recently added movies" %}
+</section>
+
+<section class="reel edge">
+<div class="columns">
+<h2>Pick up where you left off</h2>
+<p>Stop any time: <b>Continue watching</b> keeps your place. An account can have up to five profiles, each with its own history.</p>
+</div>
+{% include picture.html class="screen" name="player" widths="900 1600 2560" ratio="2560 1600" sizes="(min-width: 1422px) 1280px, 90vw" alt="The player, 41 minutes into Big Trouble in Little China (1986)" %}
+</section>
+
+<section class="devices edge">
+<div class="devices-words">
+<h2>Surprisingly versatile</h2>
+<p>Sanjuro fits tablets and phones as well as computers. It plays in the browser, so there’s nothing to install on them.</p>
+<p>Want it on the TV? In Safari on an iPhone, iPad or Mac, AirPlay sends the movie to your Apple TV.</p>
+</div>
+<div class="devices-pictures">
+{% include picture.html name="tablet" widths="400 800" ratio="800 1151" sizes="(min-width: 900px) 300px, 43vw" alt="Home on a tablet" %}
+{% include picture.html name="phone-movies" widths="300 600" ratio="600 1298" sizes="(min-width: 900px) 170px, 25vw" alt="Movies on a phone" %}
+{% include picture.html name="phone-player" widths="300 600" ratio="600 1298" sizes="(min-width: 900px) 170px, 25vw" alt="Watching on a phone" %}
+</div>
+</section>
+
+<section class="credits edge">
+<h2>Featuring</h2>
+<dl>
+{%- for f in site.data.features %}
+<div><dt>{{ f.name }}</dt><dd>{{ f.what }}</dd></div>
+{%- endfor %}
+</dl>
+</section>
+
+<section id="install" class="install paper edge">
+<h2>Install with Docker</h2>
+<p>You need Linux or a Mac, and <a href="{{ links.docker }}">Docker</a>. Paste this in a terminal. It asks where your videos are, and starts once you say yes.</p>
+<div class="command"><code id="command">{{ links.install | escape }}</code><button type="button" id="copy" hidden>Copy</button><span id="copied" class="unseen" role="status"></span></div>
+<div><a class="button dark" href="{{ links.github }}">Get Sanjuro on GitHub</a></div>
+<div class="pi columns">
+<h3>Coming soon: Raspberry Pi</h3>
+<p>Write Sanjuro to a card, connect a drive with your videos, and finish in a browser. It isn’t ready to download yet: <a href="{{ links.pi }}">follow it on GitHub</a>.</p>
+</div>
+</section>
+<script src="/assets/js/copy.js" defer></script>
