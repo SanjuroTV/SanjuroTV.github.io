@@ -78,7 +78,7 @@ a:hover { opacity: .85; }
 .command { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; background: var(--ink); color: var(--paper); }
 .command code { flex: 1 1 240px; min-width: 0; min-height: 44px; display: flex; align-items: center; overflow-wrap: anywhere; font: 500 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .command button { min-width: 104px; min-height: 44px; padding: 0 18px; border: 0; background: var(--red); color: var(--paper); font: 700 15px Figtree, sans-serif; cursor: pointer; }
-.command [role=status]:not(.unseen) { flex: 1 0 100%; padding-bottom: 6px; font-size: 15px; animation: appear .8s ease-out; }
+.command [role=status]:not(.unseen) { flex: 1 0 100%; padding-bottom: 6px; color: #ffd9a0; font-size: 15px; animation: appear .8s ease-out; }
 @keyframes appear { from { opacity: 0; } }
 .command ::selection { background: var(--paper); color: var(--ink); }
 .pi { align-items: start; row-gap: 10px; margin-top: clamp(12px, 2vw, 28px); padding-top: clamp(24px, 3vw, 40px); border-top: 2px solid; }
